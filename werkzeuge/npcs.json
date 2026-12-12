@@ -1,0 +1,282 @@
+[
+ {
+  "id": 15,
+  "name": "Egon Ventilbauer",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 16,
+  "name": "Gertrud Zündhofer",
+  "beruf": "Telegrafistin",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 17,
+  "name": "Henni Zündhofer",
+  "beruf": "Börsenmakler",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 18,
+  "name": "Heinrich Relaismann",
+  "beruf": "Maschinist",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 19,
+  "name": "Käthe Kurbelinger",
+  "beruf": "Maschinist",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 20,
+  "name": "Egon Schaltberger",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 21,
+  "name": "Karl Kurbelmann",
+  "beruf": "Kellner",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 22,
+  "name": "Kurt Kurbelstein",
+  "beruf": "Börsenmakler",
+  "spitz": "Der Hype-Flüsterer",
+  "geschlecht": "m"
+ },
+ {
+  "id": 23,
+  "name": "Bruno Spuleninger",
+  "beruf": "Maschinist",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 24,
+  "name": "Ernst Zündberger",
+  "beruf": "Kellner",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 25,
+  "name": "Rosa Röhrenmann",
+  "beruf": "Maschinist",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 26,
+  "name": "Otto Kupferwald",
+  "beruf": "Zigarrenverkäufer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 27,
+  "name": "Walter Ventilinger",
+  "beruf": "Prompt-Flüsterer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 28,
+  "name": "Henni Kurbelberger",
+  "beruf": "Börsenmakler",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 29,
+  "name": "Käthe Ölhuber",
+  "beruf": "Prompt-Flüsterer",
+  "spitz": "Die Zehnfach-Ingenieurin",
+  "geschlecht": "w"
+ },
+ {
+  "id": 30,
+  "name": "Theo Zahnberger",
+  "beruf": "Börsenmakler",
+  "spitz": "Der Skalierende",
+  "geschlecht": "m"
+ },
+ {
+  "id": 31,
+  "name": "Rudolf Röhrenhofer",
+  "beruf": "Kellner",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 32,
+  "name": "Karl Zahnbauer",
+  "beruf": "Risikokapitalgeber",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 33,
+  "name": "Theo Zündschmidt",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 34,
+  "name": "Egon Kurbelbauer",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 35,
+  "name": "Bruno Hebelwald",
+  "beruf": "Zigarrenverkäufer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 36,
+  "name": "Paul Kupfermeier",
+  "beruf": "Börsenmakler",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 37,
+  "name": "Otto Kupfermeier",
+  "beruf": "Kellner",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 38,
+  "name": "Hans Lochstein",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 39,
+  "name": "Wilhelmine Hebelschmidt",
+  "beruf": "Stewardess",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 40,
+  "name": "Theo Spulenhuber",
+  "beruf": "Kellner",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 41,
+  "name": "Gertrud Spulenberger",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 42,
+  "name": "Lotte Kupferhuber",
+  "beruf": "Prompt-Flüsterer",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 43,
+  "name": "Lotte Nietenberger",
+  "beruf": "Prompt-Flüsterer",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 44,
+  "name": "Theo Takthuber",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 45,
+  "name": "Käthe Spulenberger",
+  "beruf": "Stewardess",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 46,
+  "name": "Karl Zahnhofer",
+  "beruf": "Zigarrenverkäufer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 47,
+  "name": "Hans Lochinger",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 48,
+  "name": "Gustav Hebelmeier",
+  "beruf": "Börsenmakler",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 49,
+  "name": "Gustav Hebelinger",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 50,
+  "name": "Walter Hebelmüller",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 51,
+  "name": "Lotte Röhrenmüller",
+  "beruf": "Maschinist",
+  "spitz": null,
+  "geschlecht": "w"
+ },
+ {
+  "id": 52,
+  "name": "Walter Zahnmeier",
+  "beruf": "Kellner",
+  "spitz": null,
+  "geschlecht": "m"
+ },
+ {
+  "id": 53,
+  "name": "Mathilde Ventilmüller",
+  "beruf": "Risikokapitalgeber",
+  "spitz": "Die Frühphasen-Füchsin",
+  "geschlecht": "w"
+ },
+ {
+  "id": 54,
+  "name": "Frieda Zahnmann",
+  "beruf": "Lochkartenstanzer",
+  "spitz": null,
+  "geschlecht": "w"
+ }
+]

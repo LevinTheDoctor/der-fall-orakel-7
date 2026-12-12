@@ -1,0 +1,26 @@
+# Der Fall ORAKEL-7 · MariaDB-Übungsdatenbank
+# Start:   docker compose up -d
+# Stopp:   docker compose down        (Daten bleiben im Volume)
+# Reset:   docker compose down -v     (Volume weg, Skript läuft beim nächsten Start neu)
+services:
+  detektei-db:
+    image: mariadb:11.4
+    container_name: detektei-orakel7
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: orakel1926
+      TZ: Europe/Berlin
+    ports:
+      - "3307:3306"        # Port 3307 auf dem Rechner, damit es nicht mit einer anderen MariaDB auf 3306 kollidiert
+    volumes:
+      - ./sql/detektei_orakel.sql:/docker-entrypoint-initdb.d/01-detektei_orakel.sql:ro
+      - detektei-daten:/var/lib/mysql
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  detektei-daten:

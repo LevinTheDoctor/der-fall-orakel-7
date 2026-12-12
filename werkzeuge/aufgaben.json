@@ -1,0 +1,1487 @@
+{
+ "stationen": [
+  {
+   "nr": "I",
+   "titel": "Der erste Blick",
+   "thema": "SELECT, FROM, WHERE",
+   "intro": "Jede Ermittlung beginnt mit Hinsehen. SELECT bestimmt, welche Spalten du sehen willst, FROM sagt, aus welcher Tabelle, und WHERE filtert die Zeilen. Vergleichsoperatoren sind =, <>, <, >, <= und >=; mehrere Bedingungen verknüpfst du mit AND, OR und NOT.",
+   "praxis": [
+    "Nenne die Spalten ausdrücklich statt SELECT *: Das Ergebnis bleibt lesbar und bricht nicht, wenn jemand eine Spalte hinzufügt.",
+    "Texte und Datumswerte stehen in einfachen Anführungszeichen ('B'), Zahlen ohne (1870).",
+    "Ohne ORDER BY garantiert MariaDB keine Reihenfolge. Sobald es auf die erste Zeile ankommt, sortiere."
+   ],
+   "aufgaben": [
+    {
+     "id": "1.1",
+     "feld": 25,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Inspektorin Ada Lochstreifen schiebt dir den Grundriss der LZ 127 Hindenbug über den Tisch. Der Diebstahl geschah auf Deck B.",
+     "frage": "Welche Orte liegen auf Deck B? Gesucht sind Bezeichnung und Deck, sortiert nach OrtID.",
+     "regeltext": "Erster Buchstabe der Bezeichnung in der ersten Zeile.",
+     "sql": "SELECT Bezeichnung, Deck\n  FROM ort\n WHERE Deck = 'B'\n ORDER BY OrtID;",
+     "gelernt": "Die Grundform SELECT ... FROM ... WHERE ... ORDER BY. Ein Textvergleich braucht Anführungszeichen; ORDER BY macht die erste Zeile verlässlich.",
+     "kopf": [
+      "Bezeichnung",
+      "Deck"
+     ],
+     "zeilen": [
+      [
+       "Maschinensaal",
+       "B"
+      ],
+      [
+       "Funkraum",
+       "B"
+      ]
+     ],
+     "zeilen_gesamt": 2,
+     "wert": "Maschinensaal",
+     "buchstabe": "M"
+    },
+    {
+     "id": "1.2",
+     "feld": 10,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Kapitän Ecke murmelt etwas von „den alten Herren, die alles besser wissen“.",
+     "frage": "Welche Personen sind vor 1870 geboren? Gesucht sind Nachname, Vorname und Geburtsjahr, die älteste Person zuerst.",
+     "regeltext": "Erster Buchstabe des Nachnamens in der ersten Zeile.",
+     "sql": "SELECT Nachname, Vorname, Geburtsjahr\n  FROM person\n WHERE Geburtsjahr < 1870\n ORDER BY Geburtsjahr;",
+     "gelernt": "Zahlenvergleiche mit < und >, ohne Anführungszeichen. ASC (aufsteigend) ist der Standard und darf weggelassen werden.",
+     "kopf": [
+      "Nachname",
+      "Vorname",
+      "Geburtsjahr"
+     ],
+     "zeilen": [
+      [
+       "Toren",
+       "Wilhelm",
+       "1865"
+      ],
+      [
+       "Ecke",
+       "Hugo",
+       "1868"
+      ]
+     ],
+     "zeilen_gesamt": 2,
+     "wert": "Toren",
+     "buchstabe": "T"
+    },
+    {
+     "id": "1.3",
+     "feld": 8,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Ada will wissen, welche Denkmaschinen-Firmen jung genug sind, um nervös zu sein.",
+     "frage": "Welche Firmen der Branche „Denkmaschinen“ wurden nach 1916 gegründet? Gesucht sind Firmenname und Gründungsjahr, nach Gründungsjahr sortiert.",
+     "regeltext": "Erster Buchstabe des Firmennamens in der ersten Zeile.",
+     "sql": "SELECT Firmenname, Gruendungsjahr\n  FROM firma\n WHERE Branche = 'Denkmaschinen'\n   AND Gruendungsjahr > 1916\n ORDER BY Gruendungsjahr;",
+     "gelernt": "AND verlangt, dass beide Bedingungen wahr sind. Der Datentyp YEAR lässt sich wie eine Zahl vergleichen.",
+     "kopf": [
+      "Firmenname",
+      "Gruendungsjahr"
+     ],
+     "zeilen": [
+      [
+       "Anthropos & Söhne",
+       "1921"
+      ],
+      [
+       "Groll-Werke",
+       "1926"
+      ]
+     ],
+     "zeilen_gesamt": 2,
+     "wert": "Anthropos & Söhne",
+     "buchstabe": "A"
+    }
+   ]
+  },
+  {
+   "nr": "II",
+   "titel": "Spuren im Staub",
+   "thema": "LIKE, IN, BETWEEN, IS NULL",
+   "intro": "Manche Spuren sind unscharf. LIKE sucht nach Mustern (% = beliebig viele Zeichen, _ = genau ein Zeichen), IN prüft gegen eine Liste, BETWEEN prüft einen Bereich inklusive beider Grenzen, und IS NULL findet fehlende Werte.",
+   "praxis": [
+    "NULL ist kein Wert, sondern „unbekannt“. = NULL ist nie wahr, darum immer IS NULL oder IS NOT NULL.",
+    "BETWEEN schließt beide Grenzen ein. Bei DATETIME ist '1926-10-13' gleichbedeutend mit Mitternacht, also für Uhrzeiten immer die volle Zeit angeben.",
+    "IN (1, 2, 3) ist kürzer und lesbarer als drei OR-Bedingungen.",
+    "LIKE ist bei der Sortierfolge utf8mb4_unicode_ci nicht case-sensitiv: 'zünd%' findet auch „Zündhofer“."
+   ],
+   "aufgaben": [
+    {
+     "id": "2.1",
+     "feld": 16,
+     "regel": [
+      0,
+      2,
+      "buchstabe"
+     ],
+     "story": "Unter den Fahrgästen ist eine auffällige Familie, deren Namen alle nach Funkenflug klingen.",
+     "frage": "Welche Personen haben einen Nachnamen, der mit „Zünd“ beginnt? Gesucht sind PersonID, Vorname und Nachname, sortiert nach PersonID.",
+     "regeltext": "Erster Buchstabe des Nachnamens in der ersten Zeile.",
+     "sql": "SELECT PersonID, Vorname, Nachname\n  FROM person\n WHERE Nachname LIKE 'Zünd%'\n ORDER BY PersonID;",
+     "gelernt": "LIKE mit % am Ende findet alle Werte mit diesem Anfang. Umlaute funktionieren, weil die Datenbank utf8mb4 benutzt.",
+     "kopf": [
+      "PersonID",
+      "Vorname",
+      "Nachname"
+     ],
+     "zeilen": [
+      [
+       "16",
+       "Gertrud",
+       "Zündhofer"
+      ],
+      [
+       "17",
+       "Henni",
+       "Zündhofer"
+      ],
+      [
+       "24",
+       "Ernst",
+       "Zündberger"
+      ],
+      [
+       "33",
+       "Theo",
+       "Zündschmidt"
+      ]
+     ],
+     "zeilen_gesamt": 4,
+     "wert": "Zündhofer",
+     "buchstabe": "Z"
+    },
+    {
+     "id": "2.2",
+     "feld": 13,
+     "regel": [
+      -1,
+      1,
+      "buchstabe"
+     ],
+     "story": "Im Asservatenschrank liegen Dinge, die niemandem gehören wollen.",
+     "frage": "Welche Beweisstücke haben keinen bekannten Besitzer? Gesucht sind BeweisID und Bezeichnung, sortiert nach BeweisID.",
+     "regeltext": "Erster Buchstabe der Bezeichnung in der letzten Zeile.",
+     "sql": "SELECT BeweisID, Bezeichnung\n  FROM beweisstueck\n WHERE BesitzerID IS NULL\n ORDER BY BeweisID;",
+     "gelernt": "Fehlende Fremdschlüssel stehen als NULL in der Tabelle und werden nur mit IS NULL gefunden. Probier zum Vergleich WHERE BesitzerID = NULL: Du bekommst null Zeilen.",
+     "kopf": [
+      "BeweisID",
+      "Bezeichnung"
+     ],
+     "zeilen": [
+      [
+       "7",
+       "Prospekt: Zum Mars bis 1928"
+      ],
+      [
+       "8",
+       "Unbekannter Handschuh"
+      ]
+     ],
+     "zeilen_gesamt": 2,
+     "wert": "Unbekannter Handschuh",
+     "buchstabe": "U"
+    },
+    {
+     "id": "2.3",
+     "feld": 15,
+     "regel": [
+      -1,
+      0,
+      "zahl"
+     ],
+     "story": "Das Zeitfenster ist klar: Zwischen 21:00 und 22:00 Uhr verschwand die Goldene Rechenwalze aus ORAKEL-7.",
+     "frage": "Welche Sichtungen gab es im Maschinensaal (OrtID 1) zwischen 21:00 und 22:00 Uhr am 13.10.1926? Gesucht sind PersonID und Zeitpunkt, chronologisch sortiert.",
+     "regeltext": "PersonID der letzten Zeile als Zahl → Buchstabe (1 = A).",
+     "sql": "SELECT PersonID, Zeitpunkt\n  FROM sichtung\n WHERE OrtID = 1\n   AND Zeitpunkt BETWEEN '1926-10-13 21:00:00'\n                     AND '1926-10-13 22:00:00'\n ORDER BY Zeitpunkt;",
+     "gelernt": "BETWEEN mit vollständigen DATETIME-Werten. Merke dir die vier PersonIDs: Sie sind deine Verdächtigen.",
+     "kopf": [
+      "PersonID",
+      "Zeitpunkt"
+     ],
+     "zeilen": [
+      [
+       "13",
+       "1926-10-13 21:02:00"
+      ],
+      [
+       "14",
+       "1926-10-13 21:12:00"
+      ],
+      [
+       "1",
+       "1926-10-13 21:14:00"
+      ],
+      [
+       "4",
+       "1926-10-13 21:16:00"
+      ]
+     ],
+     "zeilen_gesamt": 4,
+     "wert": "4",
+     "buchstabe": "D"
+    },
+    {
+     "id": "2.4",
+     "feld": 1,
+     "regel": [
+      0,
+      2,
+      "buchstabe"
+     ],
+     "story": "Das Bordpersonal wird schlecht bezahlt, manche haben gar kein Vermögen angegeben.",
+     "frage": "Welche Kellner, Maschinisten oder Stewardessen (BerufID 12, 13, 17) haben kein Vermögen eingetragen? Gesucht sind PersonID, Vorname und Nachname, sortiert nach PersonID. Verwende IN.",
+     "regeltext": "Erster Buchstabe des Nachnamens in der ersten Zeile.",
+     "sql": "SELECT PersonID, Vorname, Nachname\n  FROM person\n WHERE BerufID IN (12, 13, 17)\n   AND Vermoegen IS NULL\n ORDER BY PersonID;",
+     "gelernt": "IN und IS NULL lassen sich mit AND kombinieren. Die Liste in IN darf beliebig lang sein.",
+     "kopf": [
+      "PersonID",
+      "Vorname",
+      "Nachname"
+     ],
+     "zeilen": [
+      [
+       "19",
+       "Käthe",
+       "Kurbelinger"
+      ],
+      [
+       "45",
+       "Käthe",
+       "Spulenberger"
+      ]
+     ],
+     "zeilen_gesamt": 2,
+     "wert": "Kurbelinger",
+     "buchstabe": "K"
+    }
+   ]
+  },
+  {
+   "nr": "III",
+   "titel": "Ordnung im Chaos",
+   "thema": "ORDER BY, DISTINCT, LIMIT, Alias",
+   "intro": "Ein guter Detektiv sortiert. ORDER BY legt die Reihenfolge fest (ASC/DESC pro Spalte), DISTINCT entfernt doppelte Zeilen, LIMIT begrenzt die Ausgabe und mit AS gibst du Spalten einen lesbaren Namen.",
+   "praxis": [
+    "Die Richtung gilt pro Spalte: ORDER BY Nachname DESC, Vorname ASC.",
+    "ENUM-Spalten werden nach der Reihenfolge in der Definition sortiert, nicht alphabetisch.",
+    "NULL steht bei ASC ganz oben. Wer nur echte Werte will, filtert vorher mit IS NOT NULL.",
+    "LIMIT ohne ORDER BY liefert zufällig wirkende Zeilen. LIMIT 1 OFFSET 1 holt die zweite Zeile."
+   ],
+   "aufgaben": [
+    {
+     "id": "3.1",
+     "feld": 20,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Auf der Tatfahrt (FahrtID 3) reisten Herrschaften und Pferde in verschiedenen Klassen.",
+     "frage": "Welche verschiedenen Klassen kommen auf Fahrt 3 vor? Gesucht ist jede Klasse genau einmal, sortiert nach Klasse.",
+     "regeltext": "Erster Buchstabe der ersten Zeile.",
+     "sql": "SELECT DISTINCT Klasse\n  FROM passage\n WHERE FahrtID = 3\n ORDER BY Klasse;",
+     "gelernt": "DISTINCT entfernt Duplikate. Überraschung: Die Reihenfolge ist Erste, Zweite, Dritte, nicht alphabetisch, denn ENUM sortiert nach Definitionsreihenfolge.",
+     "kopf": [
+      "Klasse"
+     ],
+     "zeilen": [
+      [
+       "Erste"
+      ],
+      [
+       "Zweite"
+      ],
+      [
+       "Dritte"
+      ]
+     ],
+     "zeilen_gesamt": 3,
+     "wert": "Erste",
+     "buchstabe": "E"
+    },
+    {
+     "id": "3.2",
+     "feld": 19,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Reichtum macht verdächtig. Armut aber auch. Ada interessiert sich für das untere Ende der Liste.",
+     "frage": "Wer hat das zweitkleinste bekannte Vermögen? Gesucht sind Nachname und Vermögen. Personen ohne Angabe zählen nicht. Verwende LIMIT mit OFFSET.",
+     "regeltext": "Erster Buchstabe des Nachnamens.",
+     "sql": "SELECT Nachname, Vermoegen\n  FROM person\n WHERE Vermoegen IS NOT NULL\n ORDER BY Vermoegen ASC\n LIMIT 1 OFFSET 1;",
+     "gelernt": "OFFSET überspringt Zeilen. Ohne IS NOT NULL stünden die Personen ohne Angabe ganz vorne, denn NULL kommt bei ASC zuerst.",
+     "kopf": [
+      "Nachname",
+      "Vermoegen"
+     ],
+     "zeilen": [
+      [
+       "Prompt",
+       "85.00"
+      ]
+     ],
+     "zeilen_gesamt": 1,
+     "wert": "Prompt",
+     "buchstabe": "P"
+    },
+    {
+     "id": "3.3",
+     "feld": 31,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Der amerikanische Zoll will Längen in Fuß. Moschus besteht darauf, dass sein Starschiff „gefühlt“ das größte ist.",
+     "frage": "Gib alle Luftschiffe mit Name, Länge in Metern und Länge in Fuß aus (Laenge_m · 3,28, gerundet). Die berechnete Spalte heißt Laenge_Fuss; sortiere aufsteigend danach.",
+     "regeltext": "Erster Buchstabe des Namens in der ersten Zeile.",
+     "sql": "SELECT Name, Laenge_m,\n       ROUND(Laenge_m * 3.28) AS Laenge_Fuss\n  FROM luftschiff\n ORDER BY Laenge_Fuss ASC;",
+     "gelernt": "Berechnete Spalten mit Alias. Im ORDER BY darf der Alias stehen, im WHERE nicht, weil WHERE vor dem SELECT ausgewertet wird.",
+     "kopf": [
+      "Name",
+      "Laenge_m",
+      "Laenge_Fuss"
+     ],
+     "zeilen": [
+      [
+       "Starschiff",
+       "120",
+       "394"
+      ],
+      [
+       "LZ 126 Skalierung",
+       "213",
+       "699"
+      ],
+      [
+       "LZ 127 Hindenbug",
+       "245",
+       "804"
+      ]
+     ],
+     "zeilen_gesamt": 3,
+     "wert": "Starschiff",
+     "buchstabe": "S"
+    }
+   ]
+  },
+  {
+   "nr": "IV",
+   "titel": "Zählen, Rechnen, Schweigen",
+   "thema": "Aggregatfunktionen",
+   "intro": "COUNT, SUM, AVG, MIN und MAX fassen viele Zeilen zu einem Wert zusammen. ROUND(x, n) rundet. Ohne GROUP BY entsteht genau eine Ergebniszeile.",
+   "praxis": [
+    "COUNT(*) zählt Zeilen, COUNT(Spalte) zählt nur Werte ohne NULL, COUNT(DISTINCT Spalte) zählt verschiedene Werte.",
+    "SUM, AVG, MIN und MAX ignorieren NULL. Ein AVG über eine Spalte mit Lücken ist der Durchschnitt der bekannten Werte.",
+    "Rechne in SQL statt im Kopf: ROUND(SUM(Betrag) / 1000000) ist nachvollziehbar und prüfbar.",
+    "Mische keine Aggregate mit normalen Spalten ohne GROUP BY. MariaDB erlaubt es manchmal, das Ergebnis ist dann zufällig."
+   ],
+   "aufgaben": [
+    {
+     "id": "4.1",
+     "feld": 30,
+     "regel": [
+      0,
+      0,
+      "zahl"
+     ],
+     "story": "Grete Grammophon von der „Täglichen Lochkarte“ braucht eine Zahl für die Schlagzeile.",
+     "frage": "Wie viele verschiedene Berufe sind unter allen Personen vertreten?",
+     "regeltext": "Ergebnis als Zahl → Buchstabe.",
+     "sql": "SELECT COUNT(DISTINCT BerufID) AS Berufe\n  FROM person;",
+     "gelernt": "COUNT(DISTINCT ...) zählt jeden Wert nur einmal. Die Tabelle beruf hat einen Eintrag mehr. Welcher fehlt? Das klärst du in Station VII.",
+     "kopf": [
+      "Berufe"
+     ],
+     "zeilen": [
+      [
+       "21"
+      ]
+     ],
+     "zeilen_gesamt": 1,
+     "wert": "21",
+     "buchstabe": "U"
+    },
+    {
+     "id": "4.2",
+     "feld": 12,
+     "regel": [
+      0,
+      0,
+      "zahl"
+     ],
+     "story": "Im Funkraum stapeln sich Telegrammdurchschläge. Die Telegrafistin will Feierabend.",
+     "frage": "Wie viele Telegramme gibt es insgesamt, von wie vielen verschiedenen Absendern stammen sie und was haben sie zusammen gekostet?",
+     "regeltext": "Anzahl der Telegramme (erster Wert) als Zahl → Buchstabe.",
+     "sql": "SELECT COUNT(*) AS Telegramme,\n       COUNT(DISTINCT AbsenderID) AS Absender,\n       SUM(Kosten) AS Gesamtkosten\n  FROM telegramm;",
+     "gelernt": "Mehrere Aggregatfunktionen in einer Abfrage liefern trotzdem genau eine Zeile.",
+     "kopf": [
+      "Telegramme",
+      "Absender",
+      "Gesamtkosten"
+     ],
+     "zeilen": [
+      [
+       "25",
+       "21",
+       "48.47"
+      ]
+     ],
+     "zeilen_gesamt": 1,
+     "wert": "25",
+     "buchstabe": "Y"
+    },
+    {
+     "id": "4.3",
+     "feld": 4,
+     "regel": [
+      0,
+      0,
+      "zahl"
+     ],
+     "story": "Jensen Wang verkauft Rechenkacheln an alle Seiten. „In einem Goldrausch verkauft man Schaufeln“, sagt er und streichelt seine Lederjacke.",
+     "frage": "Wie viele Millionen Mark hat Wang (PersonID 5) insgesamt erhalten? Runde auf ganze Millionen.",
+     "regeltext": "Ergebnis als Zahl → Buchstabe.",
+     "sql": "SELECT ROUND(SUM(Betrag) / 1000000) AS Millionen\n  FROM zahlung\n WHERE EmpfaengerID = 5;",
+     "gelernt": "Aggregat und Rechnung lassen sich verschachteln. ROUND rundet kaufmännisch: 14,5 wird 15.",
+     "kopf": [
+      "Millionen"
+     ],
+     "zeilen": [
+      [
+       "15"
+      ]
+     ],
+     "zeilen_gesamt": 1,
+     "wert": "15",
+     "buchstabe": "O"
+    },
+    {
+     "id": "4.4",
+     "feld": 21,
+     "regel": [
+      0,
+      0,
+      "zahl"
+     ],
+     "story": "Das schwerste Beweisstück musste von zwei Maschinisten getragen werden.",
+     "frage": "Wie viele Kilogramm wiegt das schwerste Beweisstück (gerundet)? Gib zusätzlich aus, wie viele Beweisstücke überhaupt gewogen wurden und wie viele es insgesamt gibt.",
+     "regeltext": "Kilogramm (erster Wert) als Zahl → Buchstabe.",
+     "sql": "SELECT ROUND(MAX(Gewicht_g) / 1000) AS kg,\n       COUNT(Gewicht_g) AS gewogen,\n       COUNT(*) AS alle\n  FROM beweisstueck;",
+     "gelernt": "COUNT(Spalte) und COUNT(*) unterscheiden sich genau um die NULL-Werte: Ein Beweisstück wurde nie gewogen.",
+     "kopf": [
+      "kg",
+      "gewogen",
+      "alle"
+     ],
+     "zeilen": [
+      [
+       "12",
+       "9",
+       "10"
+      ]
+     ],
+     "zeilen_gesamt": 1,
+     "wert": "12",
+     "buchstabe": "L"
+    }
+   ]
+  },
+  {
+   "nr": "V",
+   "titel": "Die Gruppenbildung",
+   "thema": "GROUP BY, HAVING",
+   "intro": "GROUP BY bildet Gruppen aus Zeilen mit gleichen Werten, die Aggregatfunktion rechnet dann pro Gruppe. HAVING filtert die fertigen Gruppen, WHERE dagegen die einzelnen Zeilen vorher.",
+   "praxis": [
+    "Jede Spalte im SELECT ohne Aggregatfunktion gehört ins GROUP BY.",
+    "Reihenfolge im Statement: SELECT, FROM, JOIN ... ON, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.",
+    "Was ohne Aggregat filterbar ist, gehört ins WHERE: Das ist schneller und klarer.",
+    "Bei Gleichstand in ORDER BY eine zweite Sortierspalte angeben, damit das Ergebnis eindeutig ist."
+   ],
+   "aufgaben": [
+    {
+     "id": "5.1",
+     "feld": 7,
+     "regel": [
+      0,
+      1,
+      "zahl"
+     ],
+     "story": "Ada fragt sich, welche Berufe an Bord überrepräsentiert sind.",
+     "frage": "Wie viele Personen gibt es je Beruf? Es sollen nur Berufe erscheinen, die mindestens 5 Personen haben. Gesucht sind BerufID und Anzahl, die größte Anzahl zuerst.",
+     "regeltext": "Anzahl in der ersten Zeile als Zahl → Buchstabe.",
+     "sql": "SELECT BerufID, COUNT(*) AS Anzahl\n  FROM person\n GROUP BY BerufID\nHAVING COUNT(*) >= 5\n ORDER BY Anzahl DESC;",
+     "gelernt": "HAVING filtert Gruppen nach ihrem Aggregat. Mit WHERE COUNT(*) >= 5 gäbe es einen Fehler.",
+     "kopf": [
+      "BerufID",
+      "Anzahl"
+     ],
+     "zeilen": [
+      [
+       "16",
+       "11"
+      ],
+      [
+       "12",
+       "7"
+      ],
+      [
+       "19",
+       "6"
+      ],
+      [
+       "11",
+       "5"
+      ],
+      [
+       "13",
+       "5"
+      ]
+     ],
+     "zeilen_gesamt": 5,
+     "wert": "11",
+     "buchstabe": "K"
+    },
+    {
+     "id": "5.2",
+     "feld": 26,
+     "regel": [
+      0,
+      1,
+      "zahl"
+     ],
+     "story": "Wo trieben sich die meisten Leute herum? Natürlich da, wo es Getränke gab.",
+     "frage": "Wie viele Sichtungen gab es je Ort? Gesucht sind OrtID und Anzahl der Sichtungen, die meisten zuerst, bei Gleichstand nach OrtID; nur die ersten drei Zeilen.",
+     "regeltext": "Anzahl in der ersten Zeile als Zahl → Buchstabe.",
+     "sql": "SELECT OrtID, COUNT(*) AS Sichtungen\n  FROM sichtung\n GROUP BY OrtID\n ORDER BY Sichtungen DESC, OrtID\n LIMIT 3;",
+     "gelernt": "GROUP BY mit ORDER BY auf dem Alias und LIMIT ergibt eine Rangliste. Die zweite Sortierspalte löst den Gleichstand auf Platz 2.",
+     "kopf": [
+      "OrtID",
+      "Sichtungen"
+     ],
+     "zeilen": [
+      [
+       "4",
+       "15"
+      ],
+      [
+       "1",
+       "10"
+      ],
+      [
+       "9",
+       "10"
+      ]
+     ],
+     "zeilen_gesamt": 3,
+     "wert": "15",
+     "buchstabe": "O"
+    },
+    {
+     "id": "5.3",
+     "feld": 11,
+     "regel": [
+      "anzahl",
+      0,
+      "zahl"
+     ],
+     "story": "Folge dem Geld, sagt Ada. Moschus folgt lieber dem Hype.",
+     "frage": "Welche Zahler haben insgesamt mehr als 2 000 000 Mark überwiesen? Gesucht sind ZahlerID, Summe und Anzahl der Zahlungen, die größte Summe zuerst.",
+     "regeltext": "Anzahl der Ergebniszeilen als Zahl → Buchstabe.",
+     "sql": "SELECT ZahlerID, SUM(Betrag) AS Summe, COUNT(*) AS Anzahl\n  FROM zahlung\n GROUP BY ZahlerID\nHAVING SUM(Betrag) > 2000000\n ORDER BY Summe DESC;",
+     "gelernt": "Eine Gruppe kann mehrere Aggregate gleichzeitig liefern, und HAVING darf ein anderes Aggregat benutzen als die Sortierung.",
+     "kopf": [
+      "ZahlerID",
+      "Summe",
+      "Anzahl"
+     ],
+     "zeilen": [
+      [
+       "11",
+       "10000000.00",
+       "1"
+      ],
+      [
+       "2",
+       "4000085.00",
+       "2"
+      ],
+      [
+       "6",
+       "3500000.00",
+       "1"
+      ],
+      [
+       "7",
+       "3000000.00",
+       "1"
+      ],
+      [
+       "1",
+       "2501500.00",
+       "3"
+      ]
+     ],
+     "zeilen_gesamt": 5,
+     "wert": "5",
+     "buchstabe": "E"
+    },
+    {
+     "id": "5.4",
+     "feld": 28,
+     "regel": [
+      1,
+      2,
+      "zahl"
+     ],
+     "story": "Die Personalabteilung der Firmen hat nie von Diversität gehört. Prüfe es.",
+     "frage": "Wie viele Personen gibt es je Firma und Geschlecht? Personen ohne Firma zählen nicht, und es sollen nur Gruppen mit mindestens 3 Personen erscheinen. Gesucht sind FirmaID, Geschlecht und Anzahl, sortiert nach FirmaID und Geschlecht.",
+     "regeltext": "Anzahl in der zweiten Zeile als Zahl → Buchstabe.",
+     "sql": "SELECT FirmaID, Geschlecht, COUNT(*) AS Anzahl\n  FROM person\n WHERE FirmaID IS NOT NULL\n GROUP BY FirmaID, Geschlecht\nHAVING COUNT(*) >= 3\n ORDER BY FirmaID, Geschlecht;",
+     "gelernt": "Gruppieren über zwei Spalten. WHERE filtert die NULL-Firmen vor der Gruppierung, HAVING die kleinen Gruppen danach.",
+     "kopf": [
+      "FirmaID",
+      "Geschlecht",
+      "Anzahl"
+     ],
+     "zeilen": [
+      [
+       "1",
+       "m",
+       "6"
+      ],
+      [
+       "3",
+       "m",
+       "3"
+      ],
+      [
+       "4",
+       "m",
+       "6"
+      ],
+      [
+       "8",
+       "w",
+       "5"
+      ],
+      [
+       "8",
+       "m",
+       "10"
+      ]
+     ],
+     "zeilen_gesamt": 5,
+     "wert": "3",
+     "buchstabe": "C"
+    }
+   ]
+  },
+  {
+   "nr": "VI",
+   "titel": "Verbindungen knüpfen",
+   "thema": "INNER JOIN über mehrere Tabellen",
+   "intro": "Wegen der Normalisierung steht jede Information nur einmal in der Datenbank: Der Ortsname steht in ort, die Sichtung kennt nur die OrtID. Ein INNER JOIN fügt die Zeilen wieder zusammen, deren Schlüssel übereinstimmen (Primärschlüssel = Fremdschlüssel). Zeilen ohne Partner fallen heraus.",
+   "praxis": [
+    "Benutze die explizite Schreibweise INNER JOIN ... ON statt FROM a, b WHERE: Verknüpfung und Filter bleiben getrennt.",
+    "Vergib kurze Tabellen-Aliase (p, o, s) und qualifiziere jede Spalte damit, sobald mehrere Tabellen im Spiel sind.",
+    "Wird dieselbe Tabelle zweimal gebraucht (Absender und Empfänger), braucht jede Verwendung einen eigenen Alias.",
+    "Pro zusätzlicher Tabelle ein JOIN mit eigener ON-Bedingung. Bei n Tabellen sind es n − 1 Verknüpfungen."
+   ],
+   "aufgaben": [
+    {
+     "id": "6.1",
+     "feld": 14,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Die PersonIDs aus Aufgabe 2.3 sind nur Nummern. Ada will Namen.",
+     "frage": "Wer war zwischen 21:00 und 22:00 Uhr im Maschinensaal? Gesucht sind Nachname, Ortsbezeichnung und Zeitpunkt, chronologisch sortiert. Filtere über die Bezeichnung des Orts, nicht über die OrtID. Verwende einen JOIN.",
+     "regeltext": "Erster Buchstabe des Nachnamens in der ersten Zeile.",
+     "sql": "SELECT p.Nachname, o.Bezeichnung, s.Zeitpunkt\n  FROM sichtung AS s\n INNER JOIN person AS p ON s.PersonID = p.PersonID\n INNER JOIN ort    AS o ON s.OrtID    = o.OrtID\n WHERE o.Bezeichnung = 'Maschinensaal'\n   AND s.Zeitpunkt BETWEEN '1926-10-13 21:00:00'\n                       AND '1926-10-13 22:00:00'\n ORDER BY s.Zeitpunkt;",
+     "gelernt": "Ein Join über drei Tabellen: Die Faktentabelle sichtung verbindet person und ort. Jetzt hast du Namen: ein Praktikant, ein Kellner, ein Raketenbaron und ein Pferd.",
+     "kopf": [
+      "Nachname",
+      "Bezeichnung",
+      "Zeitpunkt"
+     ],
+     "zeilen": [
+      [
+       "Prompt",
+       "Maschinensaal",
+       "1926-10-13 21:02:00"
+      ],
+      [
+       "Schampus",
+       "Maschinensaal",
+       "1926-10-13 21:12:00"
+      ],
+      [
+       "Moschus",
+       "Maschinensaal",
+       "1926-10-13 21:14:00"
+      ],
+      [
+       "vom Hafer",
+       "Maschinensaal",
+       "1926-10-13 21:16:00"
+      ]
+     ],
+     "zeilen_gesamt": 4,
+     "wert": "Prompt",
+     "buchstabe": "P"
+    },
+    {
+     "id": "6.2",
+     "feld": 23,
+     "regel": [
+      0,
+      1,
+      "buchstabe"
+     ],
+     "story": "Wer leitet eigentlich die Denkmaschinen-Firmen, und wo sitzen sie?",
+     "frage": "Gib für alle Firmen der Branche „Denkmaschinen“ den Firmennamen, den Namen der Stadt und den Nachnamen der Leitung aus, nach Gründungsjahr sortiert. Verwende einen JOIN.",
+     "regeltext": "Erster Buchstabe der Stadt in der ersten Zeile.",
+     "sql": "SELECT f.Firmenname, st.Name AS Stadt, p.Nachname AS Leitung\n  FROM firma AS f\n INNER JOIN stadt  AS st ON f.StadtID  = st.StadtID\n INNER JOIN person AS p  ON f.LeiterID = p.PersonID\n WHERE f.Branche = 'Denkmaschinen'\n ORDER BY f.Gruendungsjahr;",
+     "gelernt": "Ein Join darf über jeden Fremdschlüssel laufen, hier LeiterID statt GruenderID. Fällt dir auf, wer das „Offene Orakel“ gegründet hat?",
+     "kopf": [
+      "Firmenname",
+      "Stadt",
+      "Leitung"
+     ],
+     "zeilen": [
+      [
+       "Offenes Orakel AG",
+       "Neu-Palo",
+       "Altmann"
+      ],
+      [
+       "Anthropos & Söhne",
+       "Neu-Palo",
+       "Amadeo"
+      ],
+      [
+       "Groll-Werke",
+       "Austin",
+       "Moschus"
+      ]
+     ],
+     "zeilen_gesamt": 3,
+     "wert": "Neu-Palo",
+     "buchstabe": "N"
+    },
+    {
+     "id": "6.3",
+     "feld": 27,
+     "regel": [
+      2,
+      2,
+      "buchstabe"
+     ],
+     "story": "Telegramme lügen nicht, sie kosten nur pro Wort.",
+     "frage": "Welche Telegramme wurden am 13.10.1926 verschickt? Gesucht sind die Nachnamen von Absender und Empfänger sowie der Text, chronologisch sortiert. Verwende zwei JOINs auf person.",
+     "regeltext": "Erster Buchstabe des Texts in der dritten Zeile.",
+     "sql": "SELECT a.Nachname AS Absender, e.Nachname AS Empfaenger, t.Text\n  FROM telegramm AS t\n INNER JOIN person AS a ON t.AbsenderID   = a.PersonID\n INNER JOIN person AS e ON t.EmpfaengerID = e.PersonID\n WHERE DATE(t.Gesendet) = '1926-10-13'\n ORDER BY t.Gesendet;",
+     "gelernt": "Dieselbe Tabelle zweimal joinen, mit zwei Aliasen. DATE() schneidet die Uhrzeit ab, damit der Vergleich mit einem reinen Datum klappt.",
+     "kopf": [
+      "Absender",
+      "Empfaenger",
+      "Text"
+     ],
+     "zeilen": [
+      [
+       "Moschus",
+       "Wang",
+       "WALZE HEUTE NACHT STOP GROLL WIRD GROESSER ALS ORAKEL STOP"
+      ],
+      [
+       "Wang",
+       "Moschus",
+       "KACHELN LIEFERBAR STOP NUR GEGEN VORKASSE STOP"
+      ],
+      [
+       "Schampus",
+       "Moschus",
+       "SAAL FREI STOP"
+      ],
+      [
+       "Grammophon",
+       "Lochstreifen",
+       "TIPP STOP DAS PFERD WEISS ETWAS STOP"
+      ]
+     ],
+     "zeilen_gesamt": 4,
+     "wert": "SAAL FREI STOP",
+     "buchstabe": "S"
+    },
+    {
+     "id": "6.4",
+     "feld": 3,
+     "regel": [
+      0,
+      2,
+      "buchstabe"
+     ],
+     "story": "Der Fahrplan der Luftschiffe hängt im Speisesaal, aber nur mit Nummern. Typisch Normalisierung.",
+     "frage": "Gib alle Fahrten mit Luftschiffname, Startstadt, Zielstadt und Abfahrt aus, nach Abfahrt sortiert. Verwende JOINs.",
+     "regeltext": "Erster Buchstabe der Zielstadt in der ersten Zeile.",
+     "sql": "SELECT l.Name, s1.Name AS Start, s2.Name AS Ziel, f.Abfahrt\n  FROM fahrt AS f\n INNER JOIN luftschiff AS l  ON f.LuftschiffID = l.LuftschiffID\n INNER JOIN stadt      AS s1 ON f.StartStadtID = s1.StadtID\n INNER JOIN stadt      AS s2 ON f.ZielStadtID  = s2.StadtID\n ORDER BY f.Abfahrt;",
+     "gelernt": "Vier Tabellen, drei Verknüpfungen. Die Tabelle stadt erscheint zweimal mit unterschiedlicher Rolle.",
+     "kopf": [
+      "Name",
+      "Start",
+      "Ziel",
+      "Abfahrt"
+     ],
+     "zeilen": [
+      [
+       "LZ 127 Hindenbug",
+       "Friedrichshafen",
+       "Lakehurst",
+       "1926-10-01 18:00:00"
+      ],
+      [
+       "LZ 126 Skalierung",
+       "Lakehurst",
+       "Neu-Palo",
+       "1926-10-07 09:00:00"
+      ],
+      [
+       "LZ 127 Hindenbug",
+       "Neu-Palo",
+       "Austin",
+       "1926-10-13 19:00:00"
+      ],
+      [
+       "Starschiff",
+       "Austin",
+       "Neu-Palo",
+       "1926-10-14 06:00:00"
+      ],
+      [
+       "LZ 126 Skalierung",
+       "Neu-Palo",
+       "Berlin",
+       "1926-10-20 12:00:00"
+      ]
+     ],
+     "zeilen_gesamt": 5,
+     "wert": "Lakehurst",
+     "buchstabe": "L"
+    }
+   ]
+  },
+  {
+   "nr": "VII",
+   "titel": "Was fehlt, verrät am meisten",
+   "thema": "LEFT/RIGHT JOIN, Self-Join",
+   "intro": "Ein INNER JOIN zeigt nur, was zusammenpasst. Ein LEFT JOIN behält alle Zeilen der linken Tabelle und füllt fehlende Partner mit NULL; RIGHT JOIN ist dasselbe von rechts. Ein Self-Join verbindet eine Tabelle mit sich selbst, etwa Mitarbeiter mit ihrem Vorgesetzten. Einen FULL OUTER JOIN kennt MariaDB nicht, man baut ihn aus LEFT JOIN UNION RIGHT JOIN.",
+   "praxis": [
+    "„Was gibt es nicht?“ heißt fast immer: LEFT JOIN ... WHERE rechte_Seite.Schlüssel IS NULL oder NOT EXISTS.",
+    "Eine Bedingung auf die rechte Tabelle im WHERE kann die NULL-Zeilen eines LEFT JOIN wieder entfernen. Gehört sie zur Zuordnung, schreib sie ins ON.",
+    "Beim Zählen nach einem LEFT JOIN COUNT(rechte_Spalte) statt COUNT(*) nehmen, sonst zählt die NULL-Zeile als 1.",
+    "Ein Self-Join braucht zwei Aliase, die sagen, welche Rolle die Tabelle gerade spielt (u = Untergebene, c = Chef)."
+   ],
+   "aufgaben": [
+    {
+     "id": "7.1",
+     "feld": 29,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Aus Aufgabe 4.1 weißt du: Ein Beruf ist niemandem zugeordnet. Ausgerechnet der, der den Fall hätte vorhersehen können.",
+     "frage": "Welcher Beruf hat keine einzige Person? Gesucht sind Bezeichnung und Anzahl der Personen. Verwende einen LEFT JOIN.",
+     "regeltext": "Erster Buchstabe der Bezeichnung.",
+     "sql": "SELECT b.Bezeichnung, COUNT(p.PersonID) AS Anzahl\n  FROM beruf AS b\n  LEFT JOIN person AS p ON b.BerufID = p.BerufID\n GROUP BY b.BerufID, b.Bezeichnung\nHAVING COUNT(p.PersonID) = 0;",
+     "gelernt": "LEFT JOIN plus COUNT(rechte_Spalte) ergibt 0 für Zeilen ohne Partner. Mit COUNT(*) stünde dort fälschlich 1.",
+     "kopf": [
+      "Bezeichnung",
+      "Anzahl"
+     ],
+     "zeilen": [
+      [
+       "Hellseherin",
+       "0"
+      ]
+     ],
+     "zeilen_gesamt": 1,
+     "wert": "Hellseherin",
+     "buchstabe": "H"
+    },
+    {
+     "id": "7.2",
+     "feld": 17,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Kapitän Ecke behauptet, er habe seine Leute „im Griff“. Wer gehört überhaupt zu ihm?",
+     "frage": "Welche Personen haben Kapitän Ecke als Vorgesetzten? Gesucht sind Vorname und Nachname der Untergebenen sowie der Nachname des Chefs, sortiert nach PersonID. Verwende einen Self-Join.",
+     "regeltext": "Erster Buchstabe des Vornamens in der ersten Zeile.",
+     "sql": "SELECT u.Vorname, u.Nachname, c.Nachname AS Chef\n  FROM person AS u\n INNER JOIN person AS c ON u.VorgesetzterID = c.PersonID\n WHERE c.Nachname = 'Ecke'\n ORDER BY u.PersonID;",
+     "gelernt": "Self-Join: Die Tabelle person spielt zwei Rollen. Der erste Untergebene ist ein alter Bekannter aus dem Maschinensaal.",
+     "kopf": [
+      "Vorname",
+      "Nachname",
+      "Chef"
+     ],
+     "zeilen": [
+      [
+       "Emil",
+       "Schampus",
+       "Ecke"
+      ],
+      [
+       "Heinrich",
+       "Relaismann",
+       "Ecke"
+      ],
+      [
+       "Käthe",
+       "Kurbelinger",
+       "Ecke"
+      ],
+      [
+       "Karl",
+       "Kurbelmann",
+       "Ecke"
+      ],
+      [
+       "Bruno",
+       "Spuleninger",
+       "Ecke"
+      ],
+      [
+       "Ernst",
+       "Zündberger",
+       "Ecke"
+      ],
+      [
+       "Rosa",
+       "Röhrenmann",
+       "Ecke"
+      ],
+      [
+       "Rudolf",
+       "Röhrenhofer",
+       "Ecke"
+      ],
+      [
+       "Otto",
+       "Kupfermeier",
+       "Ecke"
+      ],
+      [
+       "Wilhelmine",
+       "Hebelschmidt",
+       "Ecke"
+      ],
+      [
+       "Theo",
+       "Spulenhuber",
+       "Ecke"
+      ],
+      [
+       "Käthe",
+       "Spulenberger",
+       "Ecke"
+      ]
+     ],
+     "zeilen_gesamt": 14,
+     "wert": "Emil",
+     "buchstabe": "E"
+    },
+    {
+     "id": "7.3",
+     "feld": 2,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Nicht jede Stadt hat eine Denkmaschinen-Firma. Manche haben nur Luftschiff-Masten.",
+     "frage": "In welchen Städten hat keine Firma ihren Sitz? Gesucht ist der Stadtname, alphabetisch sortiert. Verwende einen RIGHT JOIN von firma auf stadt.",
+     "regeltext": "Erster Buchstabe des Stadtnamens in der ersten Zeile.",
+     "sql": "SELECT st.Name, f.Firmenname\n  FROM firma AS f\n RIGHT JOIN stadt AS st ON f.StadtID = st.StadtID\n WHERE f.FirmaID IS NULL\n ORDER BY st.Name;",
+     "gelernt": "RIGHT JOIN behält alle Zeilen der rechten Tabelle. Derselbe Effekt entsteht mit stadt LEFT JOIN firma, was die meisten lesbarer finden.",
+     "kopf": [
+      "Name",
+      "Firmenname"
+     ],
+     "zeilen": [
+      [
+       "Lakehurst",
+       "NULL"
+      ],
+      [
+       "Wien",
+       "NULL"
+      ]
+     ],
+     "zeilen_gesamt": 2,
+     "wert": "Lakehurst",
+     "buchstabe": "L"
+    }
+   ]
+  },
+  {
+   "nr": "VIII",
+   "titel": "Fragen hinter Fragen",
+   "thema": "Unterabfragen",
+   "intro": "Eine Unterabfrage (Subselect) ist ein SELECT im SELECT. Sie liefert einen einzelnen Wert (Vergleich mit einem Aggregat), eine Liste (IN) oder prüft, ob etwas existiert (EXISTS / NOT EXISTS).",
+   "praxis": [
+    "Aggregatvergleiche wie „über dem Durchschnitt“ gehen nicht direkt im WHERE, sondern nur mit Unterabfrage.",
+    "Brauchst du Spalten aus beiden Tabellen, nimm einen JOIN. Dient die zweite Tabelle nur als Filter, ist IN oder EXISTS oft klarer und erzeugt keine doppelten Zeilen.",
+    "Vorsicht bei NOT IN: Enthält die Unterabfrage ein NULL, kommt gar nichts heraus. NOT EXISTS ist sicher.",
+    "Unterabfragen lassen sich schachteln. Rücke sie ein, damit man sieht, was wozu gehört."
+   ],
+   "aufgaben": [
+    {
+     "id": "8.1",
+     "feld": 18,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "„Überdurchschnittlich reich“ ist in Neu-Palo eine Charaktereigenschaft.",
+     "frage": "Welche Personen haben ein überdurchschnittliches Vermögen? Gesucht sind Nachname und Vermögen, das kleinste zuerst. Verwende eine Unterabfrage.",
+     "regeltext": "Erster Buchstabe des Nachnamens in der ersten Zeile.",
+     "sql": "SELECT Nachname, Vermoegen\n  FROM person\n WHERE Vermoegen > (SELECT AVG(Vermoegen) FROM person)\n ORDER BY Vermoegen;",
+     "gelernt": "Die Unterabfrage liefert genau einen Wert, mit dem jede Zeile verglichen wird. AVG ignoriert dabei die NULL-Vermögen.",
+     "kopf": [
+      "Nachname",
+      "Vermoegen"
+     ],
+     "zeilen": [
+      [
+       "Pichler",
+       "20000000.00"
+      ],
+      [
+       "Zuckerbäcker",
+       "60000000.00"
+      ],
+      [
+       "Wang",
+       "90000000.00"
+      ],
+      [
+       "Toren",
+       "110000000.00"
+      ],
+      [
+       "Moschus",
+       "250000000.00"
+      ]
+     ],
+     "zeilen_gesamt": 5,
+     "wert": "Pichler",
+     "buchstabe": "P"
+    },
+    {
+     "id": "8.2",
+     "feld": 9,
+     "regel": [
+      0,
+      0,
+      "buchstabe"
+     ],
+     "story": "Moschus ist mit seinen Firmen nach Austin gezogen. „Weniger Vorschriften“, sagt er, „und mehr Platz für Ankündigungen.“",
+     "frage": "Welche Maschinen gehören Firmen mit Sitz in Austin? Gesucht sind Bezeichnung und Status, absteigend nach Bezeichnung sortiert. Verwende verschachtelte Unterabfragen statt eines JOINs.",
+     "regeltext": "Erster Buchstabe der Bezeichnung in der ersten Zeile.",
+     "sql": "SELECT Bezeichnung, Status\n  FROM maschine\n WHERE FirmaID IN (SELECT FirmaID\n                     FROM firma\n                    WHERE StadtID = (SELECT StadtID\n                                       FROM stadt\n                                      WHERE Name = 'Austin'))\n ORDER BY Bezeichnung DESC;",
+     "gelernt": "Zwei Ebenen: Die innerste liefert einen Wert (=), die mittlere eine Liste (IN). Ein Luftschiff-Taxi, das seit Jahren „angekündigt“ ist, und eine verdächtig neue Denkmaschine.",
+     "kopf": [
+      "Bezeichnung",
+      "Status"
+     ],
+     "zeilen": [
+      [
+       "Robotaxi-Droschke",
+       "angekündigt"
+      ],
+      [
+       "GROLL-1",
+       "in Betrieb"
+      ]
+     ],
+     "zeilen_gesamt": 2,
+     "wert": "Robotaxi-Droschke",
+     "buchstabe": "R"
+    },
+    {
+     "id": "8.3",
+     "feld": 5,
+     "regel": [
+      "anzahl",
+      0,
+      "zahl"
+     ],
+     "story": "Wer erste Klasse reist und nie telegrafiert, hat entweder nichts zu sagen oder etwas zu verbergen.",
+     "frage": "Welche Personen reisten auf Fahrt 3 in der ersten Klasse, haben aber nie ein Telegramm verschickt? Gesucht sind Vorname und Nachname, sortiert nach Nachname. Verwende NOT EXISTS.",
+     "regeltext": "Anzahl der Ergebniszeilen als Zahl → Buchstabe.",
+     "sql": "SELECT p.Vorname, p.Nachname\n  FROM person AS p\n INNER JOIN passage AS pa ON pa.PersonID = p.PersonID\n WHERE pa.FahrtID = 3\n   AND pa.Klasse = 'Erste'\n   AND NOT EXISTS (SELECT *\n                     FROM telegramm AS t\n                    WHERE t.AbsenderID = p.PersonID)\n ORDER BY p.Nachname;",
+     "gelernt": "Eine korrelierte Unterabfrage bezieht sich auf die äußere Zeile (p.PersonID). NOT EXISTS ist wahr, wenn die innere Abfrage keine Zeile findet.",
+     "kopf": [
+      "Vorname",
+      "Nachname"
+     ],
+     "zeilen": [
+      [
+       "Hugo",
+       "Ecke"
+      ],
+      [
+       "Bruno",
+       "Hebelwald"
+      ],
+      [
+       "Theo",
+       "Takthuber"
+      ]
+     ],
+     "zeilen_gesamt": 3,
+     "wert": "3",
+     "buchstabe": "C"
+    }
+   ]
+  },
+  {
+   "nr": "IX",
+   "titel": "Die Uhr lügt nicht",
+   "thema": "Datums- und Zeitfunktionen",
+   "intro": "Zeitangaben sind das Rückgrat jedes Alibis. YEAR, MONTH, DAY, HOUR und MINUTE zerlegen Zeitpunkte, DAYNAME und MONTHNAME liefern Namen, DATE() schneidet die Uhrzeit ab und TIMESTAMPDIFF(Einheit, von, bis) misst Abstände.",
+   "praxis": [
+    "Datumswerte immer im Format 'JJJJ-MM-TT hh:mm:ss' schreiben, das versteht MariaDB eindeutig.",
+    "SET lc_time_names = 'de_DE'; sorgt dafür, dass DAYNAME und MONTHNAME deutsch antworten.",
+    "Mit einer Funktion im GROUP BY (z. B. HOUR(Zeitpunkt)) gruppierst du nach Stunden statt nach exakten Zeitpunkten.",
+    "Für Zeitabstände TIMESTAMPDIFF statt Subtraktion: Zieht man zwei DATETIME-Werte einfach ab, entsteht eine Zahl, die man leicht falsch versteht."
+   ],
+   "aufgaben": [
+    {
+     "id": "9.1",
+     "feld": 22,
+     "regel": [
+      0,
+      0,
+      "zahl"
+     ],
+     "story": "Wilhelm Toren schwört, seine „Strategische Partnerschaft“ mit Altmann sei „schon ewig“ geplant gewesen.",
+     "frage": "In welchem Monat (als Zahl) und an welchem Wochentag (als Name, auf Deutsch) wurde die Zahlung mit dem Zweck „Strategische Partnerschaft“ geleistet?",
+     "regeltext": "Monatszahl (erster Wert) als Zahl → Buchstabe.",
+     "sql": "SET lc_time_names = 'de_DE';\nSELECT MONTH(Datum) AS Monat, DAYNAME(Datum) AS Wochentag\n  FROM zahlung\n WHERE Zweck = 'Strategische Partnerschaft';",
+     "gelernt": "MONTH liefert eine Zahl, DAYNAME einen Namen in der Sprache von lc_time_names. Zwei Anweisungen in einer Abfrage trennst du mit Semikolon.",
+     "kopf": [
+      "Monat",
+      "Wochentag"
+     ],
+     "zeilen": [
+      [
+       "9",
+       "Mittwoch"
+      ]
+     ],
+     "zeilen_gesamt": 1,
+     "wert": "9",
+     "buchstabe": "I"
+    },
+    {
+     "id": "9.2",
+     "feld": 24,
+     "regel": [
+      0,
+      0,
+      "zahl"
+     ],
+     "story": "In welcher Stunde war am meisten los an Bord?",
+     "frage": "Wie viele Sichtungen gab es pro Stunde? Gesucht ist nur die Stunde mit den meisten Sichtungen, mit Stunde und Anzahl.",
+     "regeltext": "Stunde als Zahl → Buchstabe.",
+     "sql": "SELECT HOUR(Zeitpunkt) AS Stunde, COUNT(*) AS Sichtungen\n  FROM sichtung\n GROUP BY HOUR(Zeitpunkt)\n ORDER BY Sichtungen DESC\n LIMIT 1;",
+     "gelernt": "Gruppieren nach einem berechneten Wert. Die Tatstunde war zugleich die belebteste: Ein guter Dieb nutzt die Menge.",
+     "kopf": [
+      "Stunde",
+      "Sichtungen"
+     ],
+     "zeilen": [
+      [
+       "21",
+       "33"
+      ]
+     ],
+     "zeilen_gesamt": 1,
+     "wert": "21",
+     "buchstabe": "U"
+    },
+    {
+     "id": "9.3",
+     "feld": 6,
+     "regel": [
+      0,
+      1,
+      "zahl"
+     ],
+     "story": "Die Goldene Rechenwalze tauchte erst mitten in der Nacht wieder auf, im Frachtraum, gleich neben dem Stall.",
+     "frage": "Wie viele volle Stunden nach der Abfahrt der Fahrt 3 wurde die Goldene Rechenwalze gefunden? Gesucht sind die Bezeichnung des Beweisstücks und die Stunden. Verwende TIMESTAMPDIFF und eine Unterabfrage für die Abfahrtszeit.",
+     "regeltext": "Stunden (zweiter Wert) als Zahl → Buchstabe.",
+     "sql": "SELECT Bezeichnung,\n       TIMESTAMPDIFF(HOUR,\n                     (SELECT Abfahrt FROM fahrt WHERE FahrtID = 3),\n                     Fundzeit) AS Stunden\n  FROM beweisstueck\n WHERE Bezeichnung = 'Goldene Rechenwalze';",
+     "gelernt": "TIMESTAMPDIFF zählt volle Einheiten und rundet nicht auf. Eine Unterabfrage darf auch in der SELECT-Liste stehen, solange sie genau einen Wert liefert.",
+     "kopf": [
+      "Bezeichnung",
+      "Stunden"
+     ],
+     "zeilen": [
+      [
+       "Goldene Rechenwalze",
+       "8"
+      ]
+     ],
+     "zeilen_gesamt": 1,
+     "wert": "8",
+     "buchstabe": "H"
+    }
+   ]
+  }
+ ],
+ "epilog": [
+  {
+   "id": "E.1",
+   "titel": "Die Verhaftung, aber bitte atomar",
+   "frage": "Moschus wird festgenommen, die Walze kehrt zurück. Setze in EINER Transaktion den Status von ORAKEL-7 auf 'in Betrieb' und GROLL-1 auf 'defekt'. Prüfe das Ergebnis mit einem SELECT und bestätige mit COMMIT. (Zum Üben vorher einmal mit ROLLBACK statt COMMIT ausprobieren.)",
+   "sql": "START TRANSACTION;\nUPDATE maschine SET Status = 'in Betrieb' WHERE Bezeichnung = 'ORAKEL-7';\nUPDATE maschine SET Status = 'defekt'     WHERE Bezeichnung = 'GROLL-1';\nSELECT Bezeichnung, Status FROM maschine WHERE MaschineID IN (1, 5);\nCOMMIT;",
+   "gelernt": "Atomicity aus ACID: Beide Änderungen gelten gemeinsam oder gar nicht. Ohne WHERE hätte jedes UPDATE alle Maschinen geändert."
+  },
+  {
+   "id": "E.2",
+   "titel": "Das Geständnis zu Protokoll",
+   "frage": "Füge die Aussage Nr. 100 ein: Zeuge Moschus (1) über sich selbst (1), Zeitpunkt '1926-10-14 09:00:00', Inhalt 'Es war kein Diebstahl, es war eine Vorab-Demo.', Glaubwürdigkeit 3. Versuche danach, eine Aussage mit Glaubwürdigkeit 11 einzufügen, und lies die Fehlermeldung.",
+   "sql": "INSERT INTO aussage (AussageID, ZeugeID, BetrifftID, Zeitpunkt, Inhalt, Glaubwuerdigkeit)\nVALUES (100, 1, 1, '1926-10-14 09:00:00',\n        'Es war kein Diebstahl, es war eine Vorab-Demo.', 3);",
+   "gelernt": "INSERT mit Spaltenliste ist robust gegen spätere Tabellenänderungen. Der CHECK-Constraint (1 bis 10) schützt die Datenqualität schon in der Datenbank."
+  },
+  {
+   "id": "E.3",
+   "titel": "Die Akte für die Presse",
+   "frage": "Lege eine View akte_maschinensaal an, die Nachname, Zeitpunkt und Ortsbezeichnung aller Sichtungen im Maschinensaal enthält, und frage sie ab. Welche Rechte hat der Benutzer ermittler auf die Datenbank?",
+   "sql": "CREATE OR REPLACE VIEW akte_maschinensaal AS\nSELECT p.Nachname, s.Zeitpunkt, o.Bezeichnung\n  FROM sichtung AS s\n INNER JOIN person AS p ON s.PersonID = p.PersonID\n INNER JOIN ort    AS o ON s.OrtID    = o.OrtID\n WHERE o.Bezeichnung = 'Maschinensaal';\n\nSELECT * FROM akte_maschinensaal ORDER BY Zeitpunkt;\nSHOW GRANTS FOR 'ermittler'@'%';",
+   "gelernt": "Eine View ist eine gespeicherte Abfrage (externe Ebene der ANSI/SPARC-Architektur). Mit GRANT und REVOKE (DCL) regelst du, wer sie sehen darf."
+  }
+ ],
+ "kreuzwort": {
+  "woerter": [
+   {
+    "wort": "LOCHKARTE",
+    "zeile": 2,
+    "spalte": 1,
+    "richtung": "H",
+    "hinweis": "Das entscheidende Beweisstück (9)"
+   },
+   {
+    "wort": "KLAUDIUS",
+    "zeile": 0,
+    "spalte": 6,
+    "richtung": "V",
+    "hinweis": "Der Kronzeuge, der nicht helfen wollte (8)"
+   },
+   {
+    "wort": "ZEPPELIN",
+    "zeile": 5,
+    "spalte": 0,
+    "richtung": "H",
+    "hinweis": "Der Tatort schwebt (8)"
+   },
+   {
+    "wort": "HYPE",
+    "zeile": 2,
+    "spalte": 4,
+    "richtung": "V",
+    "hinweis": "Das Motiv, in vier Buchstaben (4)"
+   },
+   {
+    "wort": "MOSCHUS",
+    "zeile": 7,
+    "spalte": 0,
+    "richtung": "H",
+    "hinweis": "Der Täter (7)"
+   }
+  ],
+  "felder": [
+   {
+    "nr": 1,
+    "zeile": 0,
+    "spalte": 6
+   },
+   {
+    "nr": 2,
+    "zeile": 1,
+    "spalte": 6
+   },
+   {
+    "nr": 3,
+    "zeile": 2,
+    "spalte": 1
+   },
+   {
+    "nr": 4,
+    "zeile": 2,
+    "spalte": 2
+   },
+   {
+    "nr": 5,
+    "zeile": 2,
+    "spalte": 3
+   },
+   {
+    "nr": 6,
+    "zeile": 2,
+    "spalte": 4
+   },
+   {
+    "nr": 7,
+    "zeile": 2,
+    "spalte": 5
+   },
+   {
+    "nr": 8,
+    "zeile": 2,
+    "spalte": 6
+   },
+   {
+    "nr": 9,
+    "zeile": 2,
+    "spalte": 7
+   },
+   {
+    "nr": 10,
+    "zeile": 2,
+    "spalte": 8
+   },
+   {
+    "nr": 11,
+    "zeile": 2,
+    "spalte": 9
+   },
+   {
+    "nr": 12,
+    "zeile": 3,
+    "spalte": 4
+   },
+   {
+    "nr": 13,
+    "zeile": 3,
+    "spalte": 6
+   },
+   {
+    "nr": 14,
+    "zeile": 4,
+    "spalte": 4
+   },
+   {
+    "nr": 15,
+    "zeile": 4,
+    "spalte": 6
+   },
+   {
+    "nr": 16,
+    "zeile": 5,
+    "spalte": 0
+   },
+   {
+    "nr": 17,
+    "zeile": 5,
+    "spalte": 1
+   },
+   {
+    "nr": 18,
+    "zeile": 5,
+    "spalte": 2
+   },
+   {
+    "nr": 19,
+    "zeile": 5,
+    "spalte": 3
+   },
+   {
+    "nr": 20,
+    "zeile": 5,
+    "spalte": 4
+   },
+   {
+    "nr": 21,
+    "zeile": 5,
+    "spalte": 5
+   },
+   {
+    "nr": 22,
+    "zeile": 5,
+    "spalte": 6
+   },
+   {
+    "nr": 23,
+    "zeile": 5,
+    "spalte": 7
+   },
+   {
+    "nr": 24,
+    "zeile": 6,
+    "spalte": 6
+   },
+   {
+    "nr": 25,
+    "zeile": 7,
+    "spalte": 0
+   },
+   {
+    "nr": 26,
+    "zeile": 7,
+    "spalte": 1
+   },
+   {
+    "nr": 27,
+    "zeile": 7,
+    "spalte": 2
+   },
+   {
+    "nr": 28,
+    "zeile": 7,
+    "spalte": 3
+   },
+   {
+    "nr": 29,
+    "zeile": 7,
+    "spalte": 4
+   },
+   {
+    "nr": 30,
+    "zeile": 7,
+    "spalte": 5
+   },
+   {
+    "nr": 31,
+    "zeile": 7,
+    "spalte": 6
+   }
+  ]
+ }
+}
