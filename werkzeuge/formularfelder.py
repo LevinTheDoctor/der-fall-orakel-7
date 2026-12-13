@@ -22,6 +22,21 @@ felder = json.loads(subprocess.run(
     ["typst", "query", str(ROOT / "regelbuch.typ"), "<formfeld>", "--field", "value"],
     check=True, capture_output=True, text=True).stdout)
 
+# Welche Aufgabe füllt welches Kreuzworträtsel-Feld?
+daten = json.loads((ROOT / "werkzeuge" / "aufgaben.json").read_text(encoding="utf-8"))
+feld_zu_aufgabe = {a["feld"]: a["id"].replace(".", "_") for st in daten["stationen"] for a in st["aufgaben"]}
+
+# PDF-JavaScript (läuft in Acrobat Reader, Foxit, Chrome, Edge; nicht in macOS Vorschau):
+#  - Buchstabenfelder schreiben automatisch groß
+#  - jedes Kreuzworträtsel-Feld übernimmt den Buchstaben seiner Aufgabe,
+#    solange dort etwas steht; sonst bleibt ein von Hand getippter Wert stehen
+JS_GROSS = "event.change = event.change.toUpperCase();"
+JS_UEBERNAHME = (
+    'var q = this.getField("buchstabe_{id}");'
+    'if (q && q.valueAsString !== "") {{ event.value = q.valueAsString.toUpperCase(); }}'
+    'else {{ event.value = event.target.valueAsString; }}'
+)
+
 doc = pymupdf.open(roh)
 namen = set()
 for f in felder:
@@ -42,6 +57,10 @@ for f in felder:
         w.field_flags |= pymupdf.PDF_TX_FIELD_IS_MULTILINE
     if f["max"]:
         w.text_maxlen = f["max"]
+    if f["name"].startswith(("buchstabe_", "kreuzwort_")):
+        w.script_stroke = JS_GROSS
+    if f["name"].startswith("kreuzwort_"):
+        w.script_calc = JS_UEBERNAHME.format(id=feld_zu_aufgabe[int(f["name"].split("_")[1])])
     annot = seite.add_widget(w)
     if f["zentriert"]:
         doc.xref_set_key(annot.xref, "Q", "1")   # Ausrichtung zentriert

@@ -295,7 +295,8 @@ Die beste Kraft ist im Urlaub. Die einzige, die SQL kann, bist du: Junior-Ermitt
 + *Starte das Archiv.* Die Datenbank läuft in einem Docker-Container (Anleitung im Anhang „Einrichtung mit Docker“). Melde dich an und wähle die Datenbank `detektei`.
 + *Arbeite die Stationen ab.* Jede Station behandelt ein Thema aus dem SQL-Syntaxblatt: erst ein kurzer Lehrtext, dann die *Hausregeln der Detektei* (Best Practices), dann drei bis vier Aufgaben.
 + *Schreibe die Abfrage.* In das Feld „Deine Abfrage“ kannst du direkt im PDF tippen. Führe sie in MariaDB aus.
-+ *Lies den Buchstaben ab.* Jede Aufgabe nennt eine *Buchstabenregel*, meist „erster Buchstabe des ersten Werts“. Bei Zahlen gilt der Zahlenschlüssel unten: 1 = A, 2 = B, … 26 = Z.
++ *Lies den Buchstaben ab.* Jede Aufgabe nennt eine *Buchstabenregel* in drei Schritten: welche *Zeile*, welche *Spalte* (gezählt in der Reihenfolge, die die Aufgabe für die Ausgabe nennt) und wie daraus ein Buchstabe wird. Bei Zahlen gilt der Zahlenschlüssel unten: 1 = A, 2 = B, … 26 = Z. Achtung: Die gesuchte Spalte ist oft *nicht* die erste. Bei „Anzahl der Ergebniszeilen“ zählst du einfach, wie viele Zeilen herauskommen.
++ *Der Buchstabe wandert von selbst.* In Acrobat Reader, Foxit, Chrome oder Edge wird jeder eingetragene Buchstabe automatisch in sein Kreuzworträtsel-Feld übernommen. (Die Vorschau-App von macOS kann das nicht, dort trägst du ihn von Hand ein.)
 + *Trage ihn ins Kreuzworträtsel ein.* Jede Aufgabe gehört zu genau einem nummerierten Feld des Rätsels am Ende. Die Felder sind absichtlich durcheinander. Füllst du alle 31 Felder richtig, nennt das Rätsel Täter, Kronzeugen, Tatort, Beweisstück und Motiv.
 + *Lies, was du gelernt hast.* Nach jeder Aufgabe steht eine Erkenntnis. Sie verrät nicht die Lösung, sondern das Prinzip dahinter.
 
@@ -467,6 +468,23 @@ Alle dreizehn Tabellen auf einen Blick. #text(fill: bordeaux)[*PK*] markiert den
 // =====================================================================
 //  STATIONEN
 // =====================================================================
+#let regel-tabelle(a) = {
+  let (z, sp, art) = a.regel
+  let zeile = if z == "anzahl" { [alle zählen] } else if z == -1 { [letzte Zeile] } else { [#(("erste", "zweite", "dritte").at(z)) Zeile] }
+  let spalte = if z == "anzahl" { [Anzahl der Ergebniszeilen] } else { [#(sp + 1). Spalte (#a.kopf.at(sp))] }
+  let wandel = if art == "zahl" { [Zahl → Buchstabe (1 = A)] } else { [erster Buchstabe des Werts] }
+  let zelle(titel, inhalt) = box(stroke: 0.5pt + petrol, inset: (x: 5pt, y: 3pt), fill: rgb("#f6eed8"), {
+    text(font: "Futura", size: 6pt, tracking: 1pt, fill: petrol, upper(titel))
+    linebreak()
+    text(size: 9pt, weight: "bold", inhalt)
+  })
+  zelle("Zeile", zeile)
+  h(2pt); text(fill: gold)[▸]; h(2pt)
+  zelle("Spalte", spalte)
+  h(2pt); text(fill: gold)[▸]; h(2pt)
+  zelle("Daraus", wandel)
+}
+
 #let aufgabe(a) = block(width: 100%, breakable: false, above: 0.9em, below: 1.1em, {
   block(width: 100%, breakable: false, above: 0pt, below: 0.4em, {
     // Kopfleiste
@@ -480,17 +498,17 @@ Alle dreizehn Tabellen auf einen Blick. #text(fill: bordeaux)[*PK*] markiert den
       v(4pt)
       text(font: "Futura", size: 7.5pt, tracking: 1pt, fill: petrol)[DEINE ABFRAGE]
       v(-4pt)
-      linienfeld("abfrage_" + a.id, TW - 18pt - 1.6pt, 3.3cm, zeilen: 7)
+      linienfeld("abfrage_" + a.id.replace(".", "_"), TW - 18pt - 1.6pt, 3.3cm, zeilen: 7)
       v(4pt)
       grid(columns: (1fr, auto), column-gutter: 10pt, align: horizon,
         {
           text(font: "Futura", size: 7.5pt, tracking: 1pt, fill: petrol)[BUCHSTABENREGEL]
-          linebreak()
-          text(size: 9.5pt, a.regeltext)
-          linebreak()
+          v(-2pt)
+          regel-tabelle(a)
+          v(-2pt)
           text(size: 8pt, fill: tinte.lighten(25%))[Dein Buchstabe gehört in Feld #a.feld des Kreuzworträtsels.]
         },
-        buchstabenfeld("buchstabe_" + a.id))
+        buchstabenfeld("buchstabe_" + a.id.replace(".", "_")))
     })
   })
   block(width: 100%, breakable: false, above: 0.3em, below: 0pt, inset: (left: 10pt, rest: 6pt),
@@ -540,7 +558,7 @@ Alle dreizehn Tabellen auf einen Blick. #text(fill: bordeaux)[*PK*] markiert den
     block(width: 100%, stroke: (x: 0.8pt + tinte, bottom: 0.8pt + tinte), inset: 9pt, above: 0pt, {
       text(weight: "bold", e.frage)
       v(4pt)
-      linienfeld("abfrage_" + e.id, TW - 18pt - 1.6pt, 3cm, zeilen: 6)
+      linienfeld("abfrage_" + e.id.replace(".", "_"), TW - 18pt - 1.6pt, 3cm, zeilen: 6)
     })
   })
   block(width: 100%, breakable: false, above: 0.3em, below: 1.1em, inset: (left: 10pt, rest: 6pt),
