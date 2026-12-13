@@ -67,6 +67,23 @@ for st in m.STATIONEN:
         s_out["aufgaben"].append(a_out)
     out["stationen"].append(s_out)
 
+# Kapitel Zwei: Buchstabe muss zur Position im Lösungswort passen
+out["kapitel2"] = {"loesungswort": m.LOESUNGSWORT_K2, "stationen": []}
+for st in m.KAPITEL2:
+    s_out = {k: v for k, v in st.items() if k != "aufgaben"}
+    s_out["aufgaben"] = []
+    for a in st["aufgaben"]:
+        kopf, zeilen = run(a["sql"])
+        z, sp, art = a["regel"]
+        wert = str(len(zeilen)) if z == "anzahl" else zeilen[z][sp]
+        buchstabe = chr(64 + int(float(wert))) if art == "zahl" else wert.strip()[0].upper()
+        soll = m.LOESUNGSWORT_K2[a["feld"] - 1]
+        fehler += buchstabe != soll
+        print(f"{'OK ' if buchstabe == soll else 'XX '} {a['id']:>4}  Pos {a['feld']}  Wert {wert!r:28} -> {buchstabe}  (soll {soll})")
+        s_out["aufgaben"].append(dict(a, regel=list(a["regel"]), kopf=kopf, zeilen=zeilen[:12],
+                                      zeilen_gesamt=len(zeilen), wert=wert, buchstabe=buchstabe))
+    out["kapitel2"]["stationen"].append(s_out)
+
 fehlend = sorted(set(feld_buchstabe) - set(belegt))
 if fehlend:
     print("!! Felder ohne Aufgabe:", fehlend); fehler += 1

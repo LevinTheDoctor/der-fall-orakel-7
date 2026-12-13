@@ -17,6 +17,7 @@ Du ermittelst mit SQL. Jede gelöste Aufgabe liefert einen Buchstaben für ein K
   - Epilog mit INSERT, UPDATE, Transaktionen, View und GRANT
   - Kreuzworträtsel mit Anklageschrift, Lösungen mit erwarteten Result Sets, Auflösung der Geschichte
   - Docker-Anleitung und der vollständige Code von `docker-compose.yml` und SQL-Skript
+- **[`kapitel2.pdf`](kapitel2.pdf)**: Kapitel Zwei „Die Kacheln von Austin“, 9 Seiten mit 7 Zusatzaufgaben zu den typischen Schwachstellen: Result Sets richtig ablesen, was `COUNT` bei NULL zählt, `GROUP BY` nach einem `LEFT JOIN` und `HAVING`. Lösungswort mit 7 Buchstaben.
 - **[`sql/detektei_orakel.sql`](sql/detektei_orakel.sql)**: Datenbank `detektei` mit 13 Tabellen in 3NF (Self-Join, zwei Fremdschlüssel auf dieselbe Tabelle, zusammengesetzter Primärschlüssel, ENUM, YEAR, CHECK, NULL-Fallen)
 - **[`docker-compose.yml`](docker-compose.yml)**: MariaDB 11.4, lädt das Skript beim ersten Start
 - **[`werkzeuge/`](werkzeuge/)**: Generatoren und ein Prüfskript, das alle Lösungen gegen die Datenbank ausführt
@@ -66,11 +67,11 @@ python3 werkzeuge/sprites.py                   # Pixel-Figuren
 docker compose down -v && docker compose up -d
 python3 werkzeuge/pruefe_aufgaben.py docker    # prüft alle 31 Buchstaben, schreibt aufgaben.json
 pip install pymupdf pillow
-python3 werkzeuge/formularfelder.py            # kompiliert regelbuch.typ (Typst) und setzt die Eingabefelder
+python3 werkzeuge/formularfelder.py            # kompiliert regelbuch.typ und kapitel2.typ (Typst), setzt die Eingabefelder
 python3 werkzeuge/bilder.py                    # Vorschaubilder
 ```
 
-Das Regelbuch wird mit [Typst](https://typst.app) gesetzt und nutzt die macOS-Schriften Didot, Futura, Baskerville, Courier New und American Typewriter.
+Gemeinsames Layout liegt in `stil.typ`. Das Regelbuch wird mit [Typst](https://typst.app) gesetzt und nutzt die macOS-Schriften Didot, Futura, Baskerville, Courier New und American Typewriter.
 
 ## Hinweis
 
